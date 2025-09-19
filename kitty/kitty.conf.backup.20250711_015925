@@ -1,0 +1,46 @@
+# Default font settings for Kitty
+font_family      FiraCode Nerd Font
+bold_font        auto
+italic_font      auto
+bold_italic_font auto
+font_size        11.0
+
+
+# Colors (smooth dark + neon purple-pink palette)
+foreground       #e0d7f0
+background       #1a1a2e
+cursor           #ff79c6
+selection_foreground #1a1a2e
+selection_background #ff79c6
+
+# Normal colors
+color0  #1a1a2e
+color1  #ff79c6
+color2rgb(28, 90, 44)
+color3rgb(95, 102, 23)
+color4  #8be9fd
+color5  #bd93f9
+color6  #8be9fd
+color7  #f8f8f2
+
+# Bright colors
+color8  #6272a4
+color9  #ff92d0
+color10rgb(29, 66, 39)
+color11rgb(95, 95, 31)
+color12 #a4ffff
+color13 #d6acff
+color14 #a4ffff
+color15 #ffffff
+
+# Cursor style
+cursor_shape block
+cursor_beam_width 2
+
+# Visual effects
+background_opacity 0.9
+blur_radius 5.0
+
+# Misc
+enable_audio_bell no
+hide_cursor_when_typing yes

@@ -1,0 +1,5 @@
+.include /etc/pulse/default.pa
+
+# Unload and reload your analog card with float32 support
+unload-module module-alsa-card
+load-module module-alsa-card device_id=1 name=pci-0000_30_00.6 card_name=alsa_card.pci-0000_30_00.6 namereg_fail=false tsched=yes fixed_latency_range=no ignore_dB=no deferred_volume=yes use_ucm=yes avoid_resampling=no card_properties="module-udev-detect.discovered=1"

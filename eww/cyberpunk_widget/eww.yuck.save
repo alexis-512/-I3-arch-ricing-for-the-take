@@ -1,0 +1,56 @@
+;; Cyberpunk i3 Desktop Widget Configuration
+
+;; Variables for system monitoring
+(defvar cpu_usage 0)
+(defvar memory_usage 0)
+(defvar battery_level 100)
+(defvar volume_level 50)
+(defvar current_time "00:00")
+(defvar current_date "Mon, Jan 01")
+(defvar weather_temp "--°C")
+(defvar network_status "Connected")
+
+;; Polling commands
+(defpoll cpu_usage :interval "2s" 
+  "awk '{u=$2+$4; t=$2+$3+$4+$5; if (NR==1){u1=u; t1=t;} else print ($2+$4-u1) * 100 / (t-t1); }' <(grep 'cpu ' /proc/stat; sleep 1; grep 'cpu ' /proc/stat) | tail -1")
+
+(defpoll memory_usage :interval "5s"
+  "free | grep Mem | awk '{printf \"%.0f\", $3/$2 * 100.0}'")
+
+(defpoll battery_level :interval "30s"
+  "cat /sys/class/power_supply/BAT0/capacity 2>/dev/null || echo '100'")
+
+(defpoll volume_level :interval "1s"
+  "amixer get Master | grep -o '[0-9]*%' | head -1 | tr -d '%'")
+
+(defpoll current_time :interval "1s"
+  "date +'%H:%M'")
+
+(defpoll current_date :interval "60s"
+  "date +'%a, %b %d'")
+
+(defpoll weather_temp :interval "600s"
+  "curl -s 'wttr.in/?format=%t' 2>/dev/null || echo '--°C'")
+
+(defpoll network_status :interval "10s"
+  "if ping -c 1 8.8.8.8 >/dev/null 2>&1; then echo 'ONLINE'; else echo 'OFFLINE'; fi")
+
+;; Widget components
+(defwidget time-widget []
+  (box :class "time-section" :orientation "v" :spacing 5
+    (label :text current_time :class "time-display")
+    (label :text current_date :class "date-display")))
+
+(defwidget weather-widget []
+  (box :class "weather-section" :orientation "v" :spacing 5
+    (label :text "󰖙 ${weather_temp}" :class "weather-display")
+    (label :text "󰖩 ${network_status}" :class "network-display")))
+
+(defwidget stat-bar [icon label value progress-class]
+  (box :class "stat-row" :orientation "h" :spacing 10
+    (label :text "${icon} ${label}" :class "stat-label")
+    (box :class "progress-container"
+      (progress :value value :class progress-class)
+      (label :text "${value}%" :class "stat-value"))))
+
+(defw
